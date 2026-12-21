@@ -1,4 +1,4 @@
-# Cybersigil
+# sigil-slop — Cybersigil
 
 Turn a word into a mirrored symbol. Save it as editable stroke data, preview it in black and white, or render it as liquid chrome in Blender.
 
