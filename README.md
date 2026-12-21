@@ -2,11 +2,30 @@
 
 Turn a word into a mirrored symbol. Save it as editable stroke data, preview it in black and white, or render it as liquid chrome in Blender.
 
-| Input | Python preview | Blender render |
-|:---:|:---:|:---:|
-| **VOID** · seed 42 | ![Mirrored black strokes on white](docs/examples/void-preview.png) | ![The same shape in silver on black](docs/examples/void-chrome.png) |
+## Render library
 
-The two images use the same geometry. The small Blender example uses one sample for a quick test. The broader wallpaper studio also contains experimental styles and animation scripts. Start with the two Python files below for word-based designs.
+Each word below produced a different stroke network with the same settings — seed **1**, mirrored, 9∶16. Select a render for a larger view or open its stroke data to reuse the design in Blender.
+
+| CHROMEVOID | HYPERSTITION | NUMOGRAM |
+|:---:|:---:|:---:|
+| [![Twin chrome loops with long tapered points](docs/gallery/CHROMEVOID.jpg)](docs/gallery/CHROMEVOID.jpg) | [![A dense lattice of interlocking silver hooks](docs/gallery/HYPERSTITION.jpg)](docs/gallery/HYPERSTITION.jpg) | [![A winged chrome form with sweeping lower loops](docs/gallery/NUMOGRAM.jpg)](docs/gallery/NUMOGRAM.jpg) |
+| [42 strokes · JSON](numogram/CHROMEVOID.json) | [46 strokes · JSON](numogram/HYPERSTITION.json) | [54 strokes · JSON](numogram/NUMOGRAM.json) |
+
+[Make your own sigil](#quick-start) · [Render an archived design](#render-an-archived-design)
+
+### Wallpaper studies
+
+These six pieces explore other styles from the wider Cybersigil studio. Their separate generators live outside this repository.
+
+| Silver blades | Liquid web |
+|:---:|:---:|
+| ![Symmetrical silver blades and rings on black](docs/gallery/sigil_middle_b.jpg) | ![Perforated wings spreading across a black field](docs/gallery/web_flow.jpg) |
+| **Tribal chrome** | **Ink scribble** |
+| ![A vertical cluster of polished thorns](docs/gallery/tribal_middle.jpg) | ![Black strands crossing a pale field](docs/gallery/scribble_middle.jpg) |
+| **Flame** | **Liquid metal** |
+| ![Reflective filaments with colored edges](docs/gallery/flame_middle_b.jpg) | ![Rounded pools of silver floating on black](docs/gallery/blob_middle.jpg) |
+
+<a id="quick-start"></a>
 
 ## Quick start • Word and intent in Blender
 
@@ -64,6 +83,22 @@ env NETWORK=void.json blender -b --factory-startup --python-exit-code 1 -P cyber
 ```
 
 The final arguments are width, height, renderer seed, output path and sample count. **NETWORK selects your word geometry.** Omitting it loads a built-in composition. Begin at low resolution before increasing samples or size.
+
+### Render an archived design
+
+Use one of the stroke files from the library directly. This creates a small portrait proof with the original geometry. Lighting, thickness and sampling may differ from the gallery images.
+
+```sh
+env NETWORK=numogram/CHROMEVOID.json blender -b --factory-startup --python-exit-code 1 -P cyberlattice.py -- 360 640 1 chromevoid.png 8
+```
+
+### From strokes to chrome
+
+| Input | Python preview | Blender render |
+|:---:|:---:|:---:|
+| **VOID** · seed 42 | ![Mirrored black strokes on white](docs/examples/void-preview.png) | ![The same shape in silver on black](docs/examples/void-chrome.png) |
+
+Both images use the same stroke data. The Blender example uses one sample for a quick test.
 
 ## How the shape is built
 
